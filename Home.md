@@ -80,3 +80,5 @@ class DataExample extends CustomElement {
 customElements.define('data-example', DataExample)
 
 ```
+
+See the [API documentation](https://github.com/modnes/custom-element/wiki/API)
