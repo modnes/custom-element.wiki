@@ -44,3 +44,28 @@ Inserts the Element HTML content
 ### init
 
 Invoked each time the element is rendered.
+
+### addInjectable
+
+Registers a dependency to be resolved via DOM event bubbling when the
+element is connected to the document. A provider ancestor must listen for
+the `request-provider` event and fulfill the request by calling the
+callback supplied in `event.detail.inject`.
+
+#### Parameters
+
+-   `name` **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The key that identifies the dependency.
+-   `property` **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** Name of the instance property that will receive the resolved dependency.
+
+## SetInjectable
+
+Registers a dependency provider on a target element (or the document).
+When a descendant fires a `request-provider` event matching `name`, the
+provider intercepts it, stops its propagation, and injects `value` by
+calling `event.detail.inject`.
+
+### Parameters
+
+-   `name` **[string](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/String)** The key that identifies the dependency to provide.
+-   `value` **[any](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects)** The dependency value to inject.
+-   `target` **[EventTarget](https://developer.mozilla.org/docs/Web/API/EventTarget)** The element that acts as provider. (optional, default `document`)
